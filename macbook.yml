@@ -23,6 +23,7 @@
       - python@3.15
       - uv
       - just
+      - openbao
 
     brew_casks:
       - dbeaver-community
@@ -121,12 +122,28 @@
         - kube-prompt.sh
         - kube-completion.sh
 
+    - name: Install OpenBao token helper
+      ansible.builtin.copy:
+        src: bao/bao-token-helper
+        dest: ~/.local/bin/bao-token-helper
+        mode: "0755"
+      tags: bao
+
+    - name: Configure OpenBao CLI
+      ansible.builtin.copy:
+        content: |
+          token_helper = "{{ lookup('env', 'HOME') }}/.local/bin/bao-token-helper"
+        dest: ~/.bao.hcl
+        mode: "0644"
+      tags: bao
+
     - name: Configure ~/.bash_profile
       ansible.builtin.template:
         src: bash_profile.j2
         dest: ~/.bash_profile
         mode: "0644"
         backup: true
+      tags: bash_profile
 
     - name: Create ~/.claude
       ansible.builtin.file:

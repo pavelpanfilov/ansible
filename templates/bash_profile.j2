@@ -8,6 +8,7 @@ export PATH="$HOME/.local/bin:$PATH"
 export BASH_SILENCE_DEPRECATION_WARNING=1
 export KUBE_EDITOR={{ kube_editor }}
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+export BAO_CONFIG_PATH="$HOME/.bao.hcl"
 
 # Google Cloud SDK (gke-gcloud-auth-plugin etc.)
 GCLOUD_SDK="{{ brew_prefix }}/share/google-cloud-sdk"
@@ -30,6 +31,8 @@ alias kn='kubectl config set-context --current --namespace'
 alias kr='kubectl rollout restart deployment'
 alias knp='kubectl get pods --all-namespaces -o wide --sort-by="{.spec.nodeName}"'
 alias passgen='openssl rand -base64 24'
+alias bao-stg='BAO_ADDR=https://vault.gradium-dev.com bao'
+alias bao-prod='BAO_ADDR=https://vault.gradium.garden bao'
 
 # prompt
 NORMAL="\[\033[00m\]"
