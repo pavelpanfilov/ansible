@@ -1,9 +1,10 @@
 #!/bin/sh
 # OpenBao token helper: one token per server, ~/.bao-tokens/<host>.
 d="$HOME/.bao-tokens"
+[ -n "$BAO_ADDR" ] || { echo "BAO_ADDR is not set; use bao-stg or bao-prod" >&2; exit 1; }
 f="$d/$(printf %s "$BAO_ADDR" | sed -E 's#^https?://##; s#[:/].*##')"
 case "$1" in
-  get)   [ -f "$f" ] && cat "$f" ;;
+  get)   [ -f "$f" ] && cat "$f"; exit 0 ;;
   store) mkdir -p -m 700 "$d"; umask 077; cat > "$f" ;;
   erase) rm -f "$f" ;;
 esac
